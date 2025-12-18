@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naresh Velamakuru | QA Automation Engineer</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* --- RESET & VARIABLES --- */
+        :root {
+            --bg: #0f172a; /* Slate 900 */
+            --surface: #1e293b; /* Slate 800 */
+            --subtle-bg: #142036; /* Blended background for boxes */
+            --primary: #38bdf8; /* Sky Blue */
+            --secondary: #818cf8; /* Indigo */
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #2dd4bf; /* Teal */
+            --border: rgba(255,255,255,0.05);
+            --sidebar-width: 300px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.45; /* TIGHTER LINE SPACING */
+        }
+
+        /* --- SCROLL INDICATOR (Progress Bar) --- */
+        .scroll-progress-container {
+            position: fixed;
+            top: 0;
+            left: var(--sidebar-width);
+            width: calc(100% - var(--sidebar-width));
+            height: 4px;
+            background: transparent;
+            z-index: 2000;
+        }
+
+        .scroll-progress-bar {
+            height: 100%;
+            background: var(--accent);
+            width: 0%;
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        /* --- SIDEBAR --- */
+        .sidebar {
+            position: fixed; top: 0; left: 0; width: var(--sidebar-width); height: 100vh;
+            background: var(--surface); border-right: 1px solid var(--border);
+            padding: 40px 30px; display: flex; flex-direction: column; z-index: 1000; overflow-y: auto;
+        }
+
+        .profile-header h1 { font-size: 2rem; font-weight: 800; color: var(--text-main); margin-bottom: 5px; line-height: 1.1; }
+        .role-badge {
+            display: inline-block; background: rgba(56, 189, 248, 0.1); color: var(--primary);
+            padding: 5px 10px; border-radius: 4px; font-size: 0.85rem; font-weight: 600; margin-bottom: 20px; margin-top: 10px;
+        }
+
+        .nav-menu { margin-top: 20px; flex-grow: 1; }
+        .nav-menu a {
+            display: flex; align-items: center; gap: 12px; color: var(--text-muted);
+            text-decoration: none; padding: 10px 0; /* Reduced Padding */
+            transition: 0.3s; font-size: 0.95rem;
+        }
+        .nav-menu a:hover, .nav-menu a.active { color: var(--primary); padding-left: 5px; }
+
+        .contact-info { margin-top: 20px; }
+        .contact-info p {
+            margin-bottom: 10px; /* Reduced Margin */
+            font-size: 0.85rem; color: var(--text-muted);
+            display: flex; align-items: center; gap: 12px;
+        }
+        .contact-info a { color: var(--text-muted); text-decoration: none; transition: 0.3s; }
+        .contact-info a:hover { color: var(--primary); }
+
+        /* --- MAIN CONTENT --- */
+        .main-content {
+            margin-left: var(--sidebar-width); padding: 50px 60px;
+            width: calc(100% - var(--sidebar-width)); min-height: 100vh;
+            position: relative;
+        }
+
+        section { margin-bottom: 60px; /* Reduced Section Spacing */ }
+        .section-title {
+            font-size: 1.4rem; margin-bottom: 25px; padding-bottom: 10px;
+            border-bottom: 1px solid var(--border); color: var(--primary);
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+
+        /* --- SUMMARY --- */
+        .summary-container { display: flex; align-items: flex-start; gap: 40px; }
+        .summary-text-wrapper { flex: 1; }
+        .summary-text { font-size: 1.05rem; color: #cbd5e1; line-height: 1.6; /* Tighter Text */ }
+        .profile-img {
+            width: 150px; height: auto; border-radius: 10px;
+            border: 2px solid var(--primary); box-shadow: 0 10px 20px -10px rgba(56, 189, 248, 0.2);
+        }
+
+        /* --- EXPERIENCE --- */
+        .timeline-item {
+            border-left: 2px solid var(--border); padding-left: 30px;
+            margin-bottom: 40px; /* Reduced Margin */
+            position: relative;
+        }
+        .timeline-item::before {
+            content: ''; position: absolute; left: -9px; top: 6px; width: 16px; height: 16px;
+            background: var(--bg); border: 2px solid var(--primary); border-radius: 50%;
+        }
+
+        .job-header { margin-bottom: 10px; }
+        .job-role { font-size: 1.25rem; font-weight: 700; color: var(--text-main); }
+        .job-company { color: var(--primary); font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; margin-right: 15px; }
+        .job-date { color: var(--text-muted); font-size: 0.85rem; font-family: 'JetBrains Mono', monospace; }
+
+        .job-desc { margin-top: 10px; }
+        .job-desc li {
+            margin-bottom: 4px; /* Tighter List Items */
+            color: #cbd5e1; list-style: none;
+            position: relative; padding: 6px 10px 6px 25px;
+            border-radius: 6px; transition: all 0.3s ease;
+            line-height: 1.5;
+        }
+        .job-desc li::before {
+            content: '▹'; position: absolute; left: 5px; top: 6px;
+            color: var(--accent); font-weight: bold;
+        }
+        .job-desc li:hover {
+            background: rgba(255, 255, 255, 0.03); transform: translateX(5px);
+        }
+
+        /* --- SKILLS GRID --- */
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        
+        .skill-category {
+            background: var(--subtle-bg);
+            padding: 18px; border-radius: 8px; 
+            border: 1px solid rgba(255,255,255,0.02);
+        }
+        .skill-category h4 { color: var(--primary); margin-bottom: 12px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        
+        .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        
+        .tag {
+            background: rgba(56, 189, 248, 0.08); color: var(--text-main);
+            padding: 4px 10px; border-radius: 4px; font-size: 0.85rem;
+            font-family: 'JetBrains Mono', monospace; border: 1px solid transparent;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .tag i { color: var(--accent); font-size: 0.75rem; }
+        .tag:hover { border-color: var(--primary); color: var(--primary); }
+
+        /* --- CERTIFICATIONS --- */
+        .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; }
+        
+        .cert-card {
+            display: block; background: var(--subtle-bg);
+            padding: 18px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.02);
+            text-decoration: none; transition: 0.3s; position: relative;
+        }
+        .cert-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+        .cert-card h4 { font-size: 0.95rem; margin-bottom: 4px; color: var(--text-main); display: flex; align-items: center; gap: 8px; }
+        .cert-card h4 i { font-size: 0.9rem; color: var(--accent); }
+        .cert-card p { font-size: 0.8rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
+
+        /* --- EDUCATION --- */
+        .edu-card {
+            background: var(--subtle-bg); padding: 20px; border-radius: 12px;
+            border-left: 4px solid var(--primary); display: flex; align-items: center; gap: 15px;
+        }
+        .edu-icon { font-size: 1.8rem; color: var(--text-muted); opacity: 0.5; }
+
+        /* --- MOBILE RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .sidebar { position: relative; width: 100%; height: auto; border-right: none; border-bottom: 1px solid var(--border); padding: 30px 20px; }
+            .scroll-progress-container { left: 0; width: 100%; }
+            .main-content { margin-left: 0; padding: 30px 20px; width: 100%; }
+            .nav-menu { display: none; }
+            .summary-container { flex-direction: column; gap: 20px; }
+            .profile-img { width: 150px; margin: 0 auto; display: block; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="scroll-progress-container">
+        <div class="scroll-progress-bar" id="myBar"></div>
+    </div>
+
+    <aside class="sidebar">
+        <div class="profile-header">
+            <h1>Naresh Velamakuru</h1>
+            <span class="role-badge">QA Automation Engineer</span>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="#summary" class="nav-link"><i class="fas fa-user"></i> Profile</a>
+            <a href="#experience" class="nav-link"><i class="fas fa-briefcase"></i> Experience</a>
+            <a href="#skills" class="nav-link"><i class="fas fa-code"></i> Skills</a>
+            <a href="#certifications" class="nav-link"><i class="fas fa-certificate"></i> Certifications</a>
+            <a href="#education" class="nav-link"><i class="fas fa-graduation-cap"></i> Education</a>
+        </nav>
+
+        <div class="contact-info">
+            <p><i class="fas fa-map-marker-alt"></i> HYDERABAD, INDIA</p>
+            <p><i class="fas fa-phone"></i> +91 8096603217</p>
+            <p><i class="fas fa-envelope"></i> <a href="mailto:nareshvelamakuru1@gmail.com">Email Me</a></p>
+            <p><i class="fab fa-linkedin"></i> <a href="https://linkedin.com/in/naresh-velamakuru" target="_blank">LinkedIn</a></p>
+        </div>
+    </aside>
+
+    <div class="main-content">
+        
+        <section id="summary">
+            <h2 class="section-title">Profile Summary</h2>
+            <div class="summary-container">
+                <div class="summary-text-wrapper">
+                    <p class="summary-text">
+                        Test Automation Engineer with 5+ years of experience in Selenium, ETL, API testing, and CI/CD integration. 
+                        Experienced in building and maintaining automation frameworks that reduced regression cycles by 45% and improved overall test coverage for large-scale financial systems. 
+                        Skilled in Agile and DevOps practices with practical exposure to AWS, Azure, and GCP environments. 
+                        Known for improving testing efficiency, strengthening data quality, and supporting fast-paced product development teams.
+                    </p>
+                </div>
+                <img src="naresh images.jpg" alt="Naresh Velamakuru" class="profile-img">
+            </div>
+        </section>
+
+        <section id="experience">
+            <h2 class="section-title">Work Experience</h2>
+
+            <div class="timeline-item">
+                <div class="job-header">
+                    <div class="job-role">Senior Software Engineer</div>
+                    <div>
+                        <span class="job-company">Value Labs</span>
+                        <span class="job-date">07/2024 - Present | Hyderabad</span>
+                    </div>
+                </div>
+                <ul class="job-desc">
+                    <li>Modernized United Airlines' Federal Excise Tax (FET) Engine by shifting it from an API-heavy process to a user-friendly UI, and single-handedly tested the full solution.</li>
+                    <li>Reduced unnecessary API calls, simplified tax calculations across fare types and points of sale, and added exclusions for regions like Hawaii, Alaska, and border cities to improve accuracy and usability.</li>
+                    <li>Served as a beta tester for AIDE, an in-house agentic Al tool developed by ValueLabs, providing feedback during its early development phase.</li>
+                    <li>Currently leveraging AIDE to automate and optimize daily QA tasks, improving efficiency by 30%, and conducted team-wide training sessions on its usage and benefits.</li>
+                    <li>Developed strong airline-domain expertise across pricing, taxation, billing, and compliance, ensuring accurate fares and smooth revenue operations.</li>
+                    <li>Collaborated with cross-functional teams to identify and resolve data quality issues, enhancing overall data reliability and improved reporting accuracy.</li>
+                    <li>Oversaw sprint-based QA cycles, including planning, test execution, and defect triage.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="job-header">
+                    <div class="job-role">Product Specialist - Associate</div>
+                    <div>
+                        <span class="job-company">Cognizant</span>
+                        <span class="job-date">02/2022 - 07/2024 | Hyderabad</span>
+                    </div>
+                </div>
+                <ul class="job-desc">
+                    <li>Led test automation for the Metrix Web Application (Prudential) using Selenium WebDriver and TestNG in a Java-based framework within Agile teams.</li>
+                    <li>Automated test suite integration with AWS CodePipeline and Bitbucket, cutting regression time by 45%.</li>
+                    <li>Set up AWS CloudWatch dashboards and alerts to keep an eye on pipeline health, quickly spotted failures, and cut down build investigation time by 25%.</li>
+                    <li>Authored Shell scripts to trigger pipeline stages and version Git actions, boosting efficiency while triggering the AWS pipeline.</li>
+                    <li>Participated in sprint ceremonies, advocated for QA best practices and process improvements.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="job-header">
+                    <div class="job-role">Product Analyst</div>
+                    <div>
+                        <span class="job-company">Cognizant</span>
+                        <span class="job-date">11/2020 - 01/2022</span>
+                    </div>
+                </div>
+                <ul class="job-desc">
+                    <li>Automated 300+ functional and regression test cases using Selenium - Java and Maven frameworks.</li>
+                    <li>Maintained CI workflows via AWS CodePipeline; collaborated with devs to stabilize nightly runs.</li>
+                    <li>Performed REST API validations using Postman, ensuring API contract compliance.</li>
+                    <li>Managed end-to-end QA lifecycle: planning, execution, defect triage, and sprint retrospectives.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2 class="section-title">Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h4>Languages & Scripting</h4>
+                    <div class="tags">
+                        <span class="tag"><i class="fab fa-java"></i> Java</span>
+                        <span class="tag"><i class="fab fa-python"></i> Python</span>
+                        <span class="tag"><i class="fab fa-js"></i> JavaScript</span>
+                        <span class="tag"><i class="fas fa-terminal"></i> Shell</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>Automation Tools</h4>
+                    <div class="tags">
+                        <span class="tag"><i class="fas fa-robot"></i> Selenium</span>
+                        <span class="tag"><i class="fas fa-vial"></i> TestNG</span>
+                        <span class="tag"><i class="fas fa-cube"></i> Maven</span>
+                        <span class="tag"><i class="fas fa-leaf"></i> Cucumber</span>
+                        <span class="tag"><i class="fas fa-play"></i> Playwright</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>Cloud & DevOps</h4>
+                    <div class="tags">
+                        <span class="tag"><i class="fab fa-aws"></i> AWS Pipeline</span>
+                        <span class="tag"><i class="fab fa-microsoft"></i> Azure</span>
+                        <span class="tag"><i class="fab fa-google"></i> GCP</span>
+                        <span class="tag"><i class="fab fa-bitbucket"></i> Bitbucket</span>
+                        <span class="tag"><i class="fab fa-git-alt"></i> Git</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>Databases & Tools</h4>
+                    <div class="tags">
+                        <span class="tag"><i class="fas fa-database"></i> MySQL</span>
+                        <span class="tag"><i class="fas fa-ticket-alt"></i> Jira</span>
+                        <span class="tag"><i class="fas fa-rocket"></i> Postman</span>
+                        <span class="tag"><i class="fas fa-brain"></i> AIDE (AI)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="certifications">
+            <h2 class="section-title">Certifications</h2>
+            <div class="cert-grid">
+                
+                <a href="https://www.credly.com/badges/01ad3622-5649-4587-9ee1-860da192a36f" target="_blank" class="cert-card">
+                    <h4><i class="fab fa-google"></i> Google Cloud Digital Leader</h4>
+                    <p>Issued by Google - (11/2022)</p>
+                </a>
+
+                <a href="https://www.credly.com/badges/a599e09f-b58a-4742-8522-f63f5ee967d7" target="_blank" class="cert-card">
+                    <h4><i class="fab fa-microsoft"></i> Azure Data Fundamentals</h4>
+                    <p>Issued by Microsoft - (03/2022)</p>
+                </a>
+
+                <a href="https://success.copado.com/s/validate-credentials?language=en_US&StudentId=a3z5p000000haJP" target="_blank" class="cert-card">
+                    <h4><i class="fas fa-robot"></i> Copado Robotic Testing</h4>
+                    <p>Issued by Copado - (01/2023)</p>
+                </a>
+
+            </div>
+        </section>
+
+        <section id="education">
+            <h2 class="section-title">Education</h2>
+            <div class="edu-card">
+                <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
+                <div>
+                    <h3 style="color: var(--text-main); font-size: 1.1rem;">Btech - Electrical and Electronics Engineering</h3>
+                    <p style="color: var(--primary); margin: 4px 0; font-size: 0.95rem;">Rajeev Gandhi Memorial College of Engineering & Technology</p>
+                    <p style="color: var(--text-muted); font-size: 0.85rem;">07/2016 - 10/2020 | Kurnool, AP</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="interests">
+            <h2 class="section-title">Interests</h2>
+            <div class="skills-grid">
+                <div class="skill-category" style="width: 100%;">
+                    <div class="tags">
+                        <span class="tag"><i class="fas fa-baseball-bat-ball"></i> Cricket</span>
+                        <span class="tag"><i class="fas fa-book-open"></i> Reading</span>
+                        <span class="tag"><i class="fas fa-pen-fancy"></i> Direction & Story writing</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer style="margin-top: 50px; border-top: 1px solid var(--border); padding-top: 20px; font-size: 0.85rem; color: var(--text-muted); text-align: center;">
+            &copy; 2025 Naresh Velamakuru.
+        </footer>
+    </div>
+
+    <script>
+        window.onscroll = function() { scrollHandlers() };
+
+        function scrollHandlers() {
+            // Progress Bar
+            var winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            var scrolled = (winScroll / height) * 100;
+            document.getElementById("myBar").style.width = scrolled + "%";
+
+            // Active Nav Link
+            const sections = document.querySelectorAll("section");
+            const navLi = document.querySelectorAll(".nav-menu .nav-link");
+            let current = "";
+
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 150) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navLi.forEach((li) => {
+                li.classList.remove("active");
+                if (li.getAttribute("href").includes(current)) {
+                    li.classList.add("active");
+                }
+            });
+        }
+    </script>
+</body>
+</html>
